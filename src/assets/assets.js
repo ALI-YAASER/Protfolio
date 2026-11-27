@@ -98,6 +98,7 @@ import orders from './orders1.png'
 import list from './list1.png'
 import add from './add.png'
 import chargering from './chargering.png'
+import profile_pic from './profile-pic.png'
 
 
 
@@ -202,7 +203,8 @@ export const assets = {
     orders,
     list,
     add,
-    chargering
+    chargering,
+    profile_pic
     
     
 };
