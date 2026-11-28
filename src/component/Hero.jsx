@@ -576,7 +576,7 @@ const Hero = () => {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0"
                 style={{
-                    backgroundImage: "radial-gradient(#dbeafe 1.2px, transparent 1.2px)",
+                    backgroundImage: "radial-gradient(var(--dot-grid, #dbeafe) 1.2px, transparent 1.2px)",
                     backgroundSize: "28px 28px",
                     maskImage: "radial-gradient(ellipse at center, black 25%, transparent 75%)",
                     WebkitMaskImage: "radial-gradient(ellipse at center, black 25%, transparent 75%)",
@@ -611,7 +611,7 @@ const Hero = () => {
                             <motion.span
                                 className="box-decoration-clone px-1"
                                 style={{
-                                    backgroundImage: "linear-gradient(transparent 62%, #FACC15 62%, #FACC15 90%, transparent 90%)",
+                                    backgroundImage: "linear-gradient(transparent 62%, var(--highlight, #FACC15) 62%, var(--highlight, #FACC15) 90%, transparent 90%)",
                                     backgroundRepeat: "no-repeat",
                                 }}
                                 initial={{ backgroundSize: reduce ? "100% 100%" : "0% 100%" }}

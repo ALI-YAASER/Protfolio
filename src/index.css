@@ -1,1 +1,143 @@
 @import "tailwindcss";
+
+/* Class-based dark mode for Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+
+  /* Decorative tokens shared by inline styles in the section components */
+  --dot-grid: #dbeafe;
+  --highlight: #facc15;
+}
+
+/* ============================================================================
+   DARK THEME
+   Derived entirely from the existing light palette:
+   - white surfaces  -> deep brand-tinted navy
+   - gray-50..200    -> elevated / recessed navy surfaces and borders
+   - gray-300..800   -> readable light text ramp
+   - blue-50..300    -> dark brand-blue tints (400-700 brand fills unchanged)
+   - yellow-50..100  -> dark amber tints (200-400 brand accents unchanged)
+   ========================================================================= */
+.dark {
+  color-scheme: dark;
+
+  /* Decorative tokens: same dot grid, amber highlight as a translucent wash */
+  --dot-grid: #22314d;
+  --highlight: rgb(250 204 21 / 0.32);
+
+  /* Neutral ramp */
+  --color-gray-50: #0e1a2c;
+  --color-gray-100: #182640;
+  --color-gray-200: #243755;
+  --color-gray-300: #c7d2e2;
+  --color-gray-400: #7f92aa;
+  --color-gray-500: #94a6bd;
+  --color-gray-600: #aebdd0;
+  --color-gray-700: #c6d2e2;
+  --color-gray-800: #e2e9f3;
+  /* gray-900 / 950 stay unchanged: they are already the dark footer/overlay
+     surfaces. text-gray-900 is remapped explicitly below. */
+
+  /* Brand blue tints (only the low tints change; brand fills stay identical) */
+  --color-blue-50: #12213a;
+  --color-blue-100: #1b2d4b;
+  --color-blue-200: #28405f;
+  --color-blue-300: #3b5a85;
+
+  /* Brand yellow tints (brand yellow-300/400 stays identical) */
+  --color-yellow-50: #221f14;
+  --color-yellow-100: #2a2718;
+}
+
+/* ---------------------------------------------------------------------------
+   White surfaces -> navy surfaces. text-white is intentionally untouched so
+   white text keeps working on blue/yellow/dark brand surfaces.
+   ------------------------------------------------------------------------ */
+.dark .bg-white {
+  background-color: #0d1526;
+}
+
+/* Bordered white cards get a slightly elevated surface, mirroring the light
+   theme's white-card-on-white-page + shadow depth. */
+.dark .bg-white.border {
+  background-color: #111d33;
+}
+
+/* Translucent navbar / overlay surfaces */
+.dark .bg-white\/75 {
+  background-color: rgb(13 21 38 / 0.75);
+}
+.dark .bg-white\/80 {
+  background-color: rgb(13 21 38 / 0.8);
+}
+.dark .bg-white\/90 {
+  background-color: rgb(13 21 38 / 0.9);
+}
+.dark .bg-white\/95 {
+  background-color: rgb(13 21 38 / 0.95);
+}
+
+/* Form fields focus back to an elevated surface */
+.dark .focus\:bg-white:focus {
+  background-color: #16233a;
+}
+
+/* ---------------------------------------------------------------------------
+   Text ramp
+   ------------------------------------------------------------------------ */
+.dark .text-gray-900 {
+  color: #f5f8fc;
+}
+
+/* Blue accent text lifts off dark backgrounds; blue fills remain brand blue */
+.dark .text-blue-500 {
+  color: #6ea8ff;
+}
+.dark .text-blue-600 {
+  color: #7db4ff;
+}
+.dark .text-blue-700 {
+  color: #9cc4ff;
+}
+.dark .text-blue-800 {
+  color: #b6d4ff;
+}
+
+/* Amber accent text on the dark amber tints */
+.dark .text-amber-700,
+.dark .text-amber-800 {
+  color: #fcd34d;
+}
+
+/* Status colours */
+.dark .text-emerald-600 {
+  color: #34d399;
+}
+.dark .text-rose-600 {
+  color: #fb7185;
+}
+
+/* ---------------------------------------------------------------------------
+   Solid brand-yellow surfaces keep their dark ink (buttons, badges, highlighter
+   chips). This overrides the light-text remap above only inside yellow areas.
+   ------------------------------------------------------------------------ */
+.dark :is(.bg-yellow-200, .bg-yellow-300, .bg-yellow-400),
+.dark :is(.bg-yellow-200, .bg-yellow-300, .bg-yellow-400) :is(.text-gray-900, .text-gray-800, .text-gray-700, .text-gray-600) {
+  color: #0b1220;
+}
+
+/* ---------------------------------------------------------------------------
+   Smooth theme swap: only colour properties, only while toggling.
+   Framer Motion's inline transitions are left untouched.
+   ------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+    transition-duration: 300ms;
+    transition-timing-function: ease;
+  }
+}

@@ -13,6 +13,28 @@
     <meta name="author" content="Ali Yasser Akila" />
     <meta name="theme-color" content="#2563eb" />
 
+    <!-- Prevent a flash of the wrong theme: apply the saved theme before paint -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("portfolio-theme") === "dark") {
+            document.documentElement.classList.add("dark");
+            document.documentElement.style.colorScheme = "dark";
+          }
+        } catch (e) {
+          /* localStorage unavailable — keep the light default */
+        }
+      })();
+    </script>
+    <style>
+      html {
+        background-color: #ffffff;
+      }
+      html.dark {
+        background-color: #0d1526;
+      }
+    </style>
+
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="/profile-pic.png" />
     <link rel="apple-touch-icon" href="/profile-pic.png" />

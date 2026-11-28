@@ -17,7 +17,10 @@ import {
     FaBars,
     FaTimes,
     FaWhatsapp,
+    FaSun,
+    FaMoon,
 } from "react-icons/fa";
+import useTheme from "../hooks/useTheme";
 
 /* ------------------------------ Data ------------------------------ */
 
@@ -35,8 +38,11 @@ const EASE = [0.22, 1, 0.36, 1];
 
 const Navbar = () => {
     const { pathname } = useLocation();
+    const { isDark, toggleTheme } = useTheme();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
+
+    const themeToggleLabel = isDark ? "Switch to light mode" : "Switch to dark mode";
 
     const { scrollYProgress } = useScroll();
     const progressScaleX = useSpring(scrollYProgress, {
@@ -180,6 +186,21 @@ const Navbar = () => {
 
                     <div aria-hidden="true" className="h-5 w-px bg-blue-100" />
 
+                    {/* Theme Toggle */}
+                    <button
+                        type="button"
+                        onClick={toggleTheme}
+                        aria-label={themeToggleLabel}
+                        title={themeToggleLabel}
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-blue-100 bg-white text-gray-600 shadow-sm shadow-blue-900/5 transition duration-300 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                    >
+                        {isDark ? (
+                            <FaMoon className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : (
+                            <FaSun className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
+                        )}
+                    </button>
+
                     {/* Signature Yellow CTA */}
                     <Link
                         to="/contact"
@@ -233,6 +254,20 @@ const Navbar = () => {
                 </Link>
 
                 <div className="flex items-center gap-2">
+                    <button
+                        type="button"
+                        onClick={toggleTheme}
+                        aria-label={themeToggleLabel}
+                        title={themeToggleLabel}
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-white text-gray-600 shadow-xs transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                    >
+                        {isDark ? (
+                            <FaMoon className="h-4 w-4" aria-hidden="true" />
+                        ) : (
+                            <FaSun className="h-4 w-4 text-amber-500" aria-hidden="true" />
+                        )}
+                    </button>
+
                     <Link
                         to="/contact"
                         onClick={handleMobileNavClick}

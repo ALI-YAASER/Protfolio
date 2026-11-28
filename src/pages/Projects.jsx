@@ -529,7 +529,7 @@ const Projects = () => {
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0"
                     style={{
-                        backgroundImage: "radial-gradient(#dbeafe 1.2px, transparent 1.2px)",
+                        backgroundImage: "radial-gradient(var(--dot-grid, #dbeafe) 1.2px, transparent 1.2px)",
                         backgroundSize: "28px 28px",
                         maskImage: "linear-gradient(to bottom, black 0%, transparent 35%, transparent 65%, black 100%)",
                         WebkitMaskImage: "linear-gradient(to bottom, black 0%, transparent 35%, transparent 65%, black 100%)",
@@ -553,7 +553,7 @@ const Projects = () => {
                                 <motion.span
                                     className="box-decoration-clone px-2"
                                     style={{
-                                        backgroundImage: "linear-gradient(transparent 62%, #FACC15 62%, #FACC15 90%, transparent 90%)",
+                                        backgroundImage: "linear-gradient(transparent 62%, var(--highlight, #FACC15) 62%, var(--highlight, #FACC15) 90%, transparent 90%)",
                                         backgroundRepeat: "no-repeat",
                                     }}
                                     initial={{ backgroundSize: "0% 100%" }}

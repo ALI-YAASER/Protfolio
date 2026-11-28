@@ -136,6 +136,7 @@ import {
 } from "framer-motion";
 import { assets } from "../assets/assets.js";
 import { FaWhatsapp, FaArrowRight } from "react-icons/fa";
+import useTheme from "../hooks/useTheme";
 
 /* ------------------------------ Data ------------------------------ */
 
@@ -149,6 +150,7 @@ const services = [
         title: "Backend Development",
         desc: "Build robust backend systems using Node.js, Express, MongoDB, ASP.NET Core, or Spring Boot.",
         icon: assets.code_icon,
+        iconDark: assets.code_icon_dark,
     },
     {
         title: "Fullstack Projects",
@@ -169,16 +171,19 @@ const services = [
         title: "Admin Dashboard",
         desc: "Build intuitive dashboards to manage orders, users, permissions, and real-time analytics.",
         icon: assets.admin,
+        invertOnDark: true,
     },
     {
         title: "Authentication System",
         desc: "Secure login and registration flows using JWT, HTTP-only cookies, Google OAuth, or Firebase Auth.",
         icon: assets.jwt,
+        invertOnDark: true,
     },
     {
         title: "Website Optimization",
         desc: "Improve load speed, Core Web Vitals, SEO, and accessibility for higher search rankings.",
         icon: assets.support,
+        invertOnDark: true,
     },
 ];
 
@@ -264,6 +269,8 @@ const TiltCard = ({ children, className = "", max = 6 }) => {
 /* ------------------------------- Component ------------------------------- */
 
 const Services = () => {
+    const { isDark } = useTheme();
+
     return (
         <MotionConfig reducedMotion="user">
             <section id="services" className="relative overflow-hidden bg-white px-6 py-24 sm:px-12">
@@ -272,7 +279,7 @@ const Services = () => {
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0"
                     style={{
-                        backgroundImage: "radial-gradient(#dbeafe 1.2px, transparent 1.2px)",
+                        backgroundImage: "radial-gradient(var(--dot-grid, #dbeafe) 1.2px, transparent 1.2px)",
                         backgroundSize: "28px 28px",
                         maskImage: "linear-gradient(to bottom, black 0%, transparent 35%, transparent 65%, black 100%)",
                         WebkitMaskImage: "linear-gradient(to bottom, black 0%, transparent 35%, transparent 65%, black 100%)",
@@ -292,7 +299,7 @@ const Services = () => {
                             <motion.span
                                 className="box-decoration-clone px-2"
                                 style={{
-                                    backgroundImage: "linear-gradient(transparent 62%, #FACC15 62%, #FACC15 90%, transparent 90%)",
+                                    backgroundImage: "linear-gradient(transparent 62%, var(--highlight, #FACC15) 62%, var(--highlight, #FACC15) 90%, transparent 90%)",
                                     backgroundRepeat: "no-repeat",
                                 }}
                                 initial={{ backgroundSize: "0% 100%" }}
@@ -336,11 +343,11 @@ const Services = () => {
                                                         className={`flex h-14 w-14 items-center justify-center rounded-2xl p-2.5 transition-transform duration-300 group-hover:scale-105 ${theme.tile}`}
                                                     >
                                                         <img
-                                                            src={service.icon}
+                                                            src={isDark && service.iconDark ? service.iconDark : service.icon}
                                                             alt={service.title}
                                                             width="36"
                                                             height="36"
-                                                            className="h-9 w-9 object-contain"
+                                                            className={`h-9 w-9 object-contain ${service.invertOnDark ? "dark:invert" : ""}`}
                                                         />
                                                     </div>
                                                     <span

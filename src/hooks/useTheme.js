@@ -1,0 +1,54 @@
+import { useCallback, useEffect, useState } from "react";
+
+const STORAGE_KEY = "portfolio-theme";
+
+/* The inline script in index.html applies the saved theme before paint, so the
+   DOM class is the source of truth on first render (defaults to light). */
+const getInitialTheme = () => {
+    if (typeof window === "undefined") return "light";
+
+    try {
+        const stored = window.localStorage.getItem(STORAGE_KEY);
+        if (stored === "dark" || stored === "light") return stored;
+    } catch {
+        /* localStorage unavailable */
+    }
+
+    return document.documentElement.classList.contains("dark") ? "dark" : "light";
+};
+
+export default function useTheme() {
+    const [theme, setTheme] = useState(getInitialTheme);
+
+    useEffect(() => {
+        const root = document.documentElement;
+        const isDark = theme === "dark";
+
+        root.classList.toggle("dark", isDark);
+        root.style.colorScheme = theme;
+
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) {
+            themeColor.setAttribute("content", isDark ? "#0d1526" : "#2563eb");
+        }
+
+        try {
+            window.localStorage.setItem(STORAGE_KEY, theme);
+        } catch {
+            /* localStorage unavailable */
+        }
+    }, [theme]);
+
+    const toggleTheme = useCallback(() => {
+        const root = document.documentElement;
+
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            root.classList.add("theme-transition");
+            window.setTimeout(() => root.classList.remove("theme-transition"), 320);
+        }
+
+        setTheme((current) => (current === "dark" ? "light" : "dark"));
+    }, []);
+
+    return { theme, isDark: theme === "dark", toggleTheme };
+}

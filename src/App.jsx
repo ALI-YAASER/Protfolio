@@ -20,10 +20,6 @@ function ScrollToTop() {
 }
 
 function App() {
-  useEffect(() => {
-    document.documentElement.classList.remove("dark");
-  }, []);
-
   return (
     <div className="min-h-screen flex flex-col bg-white text-gray-900">
       <ScrollToTop />
