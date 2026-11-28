@@ -117,29 +117,6 @@ const Navbar = () => {
                             : "border-blue-100/80 bg-white/75 px-3 py-2 shadow-lg shadow-blue-900/5 backdrop-blur-md"
                     }`}
                 >
-                    {/* Brand Mark */}
-                    <Link
-                        to="/"
-                        onClick={scrollPageTop}
-                        aria-label="Ali Yasser Home"
-                        className="group flex items-center gap-2.5 rounded-full py-1 pl-2 pr-3 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                    >
-                        <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 text-xs font-extrabold tracking-wider text-white shadow-sm shadow-blue-600/30 transition-transform duration-300 group-hover:scale-105">
-                            AY
-                            <span
-                                aria-hidden="true"
-                                className={`absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white transition-colors ${
-                                    isScrolled ? "bg-yellow-400" : "bg-yellow-300"
-                                }`}
-                            />
-                        </span>
-                        <span className="hidden lg:inline text-sm font-bold tracking-tight text-gray-900">
-                            Ali<span className="text-blue-600">.</span>
-                        </span>
-                    </Link>
-
-                    <div aria-hidden="true" className="h-5 w-px bg-blue-100" />
-
                     {/* Floating Navigation Links */}
                     <nav aria-label="Main navigation">
                         <ul className="flex items-center gap-1">
