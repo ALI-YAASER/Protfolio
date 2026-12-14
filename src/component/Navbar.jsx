@@ -168,6 +168,7 @@ const Navbar = () => {
                         type="button"
                         onClick={toggleTheme}
                         aria-label={themeToggleLabel}
+                        aria-pressed={isDark}
                         title={themeToggleLabel}
                         className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-blue-100 bg-white text-gray-600 shadow-sm shadow-blue-900/5 transition duration-300 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                     >
@@ -220,7 +221,7 @@ const Navbar = () => {
                             className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-white bg-yellow-300"
                         />
                     </span>
-                    <div className="leading-tight">
+                    <div className="hidden leading-tight min-[360px]:block">
                         <span className="block text-sm font-extrabold text-gray-900">
                             Ali Yasser
                         </span>
@@ -235,6 +236,7 @@ const Navbar = () => {
                         type="button"
                         onClick={toggleTheme}
                         aria-label={themeToggleLabel}
+                        aria-pressed={isDark}
                         title={themeToggleLabel}
                         className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-white text-gray-600 shadow-xs transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                     >

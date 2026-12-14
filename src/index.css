@@ -91,6 +91,12 @@
   color: #f5f8fc;
 }
 
+/* Light blue copy sits on solid blue-600 surfaces, so it must stay light even
+   though the blue-100 *surface* tint is darkened above. */
+.dark .text-blue-100 {
+  color: #dbeafe;
+}
+
 /* Blue accent text lifts off dark backgrounds; blue fills remain brand blue */
 .dark .text-blue-500 {
   color: #6ea8ff;

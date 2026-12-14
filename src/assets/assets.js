@@ -84,6 +84,13 @@ import eco1 from './eco1.png'
 import eco2 from './eco2.png'
 import eco3 from './eco3.png'
 import eco4 from './eco4.png'
+import eco11 from './eco_11.png'
+import eco12 from './eco_12.png'
+import eco13 from './eco_13.png'
+import eco14 from './eco_14.png'
+import eco15 from './eco_15.png'
+import eco16 from './eco_16.png'
+
 import landing from './landing.png'
 import landing1 from './landing1.png'
 
@@ -204,9 +211,13 @@ export const assets = {
     list,
     add,
     chargering,
-    profile_pic
-    
-    
+    profile_pic,
+    eco11,
+    eco12,
+    eco13,    
+    eco14,
+    eco15,
+    eco16
 };
 
 export const workData = [

@@ -236,9 +236,9 @@ export default function Contact() {
                     </Reveal>
 
                     {/* 2-Column Split Layout */}
-                    <div className="grid items-stretch gap-8 lg:grid-cols-[1fr_1.4fr]">
+                    <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[1fr_1.4fr]">
                         {/* Left Column: Direct Channels & Info */}
-                        <Reveal x={-20} y={0} className="flex flex-col gap-6">
+                        <Reveal x={-20} y={0} className="flex min-w-0 flex-col gap-6">
                             {/* Blue Highlight Card */}
                             <div className="relative overflow-hidden rounded-2xl bg-blue-600 p-7 text-white shadow-xl shadow-blue-600/20">
                                 <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-yellow-300/30 blur-2xl" />
@@ -345,7 +345,7 @@ export default function Contact() {
                         </Reveal>
 
                         {/* Right Column: Interactive Message Form */}
-                        <Reveal x={20} y={0} delay={0.1}>
+                        <Reveal x={20} y={0} delay={0.1} className="min-w-0">
                             <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm shadow-blue-900/5">
                                 <div className="h-1.5 bg-yellow-400" />
                                 <form
